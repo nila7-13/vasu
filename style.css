@@ -1,0 +1,67 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa4b2;
+  --accent:#6ee7b7;
+  --accent-2:#60a5fa;
+  --text:#e6eef6;
+  --radius:12px;
+  --container:1100px;
+  --gap:1.25rem;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#071024 0%,var(--bg) 100%);
+  color:var(--text);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:var(--container);margin:0 auto;padding:1rem}
+
+.site-header{background:transparent;padding:1.25rem 0}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.site-title{font-size:1.25rem;margin:0}
+.site-tag{margin:0;color:var(--muted);font-size:.95rem}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+.nav-list a{color:var(--text);text-decoration:none;padding:.25rem .5rem;border-radius:6px}
+.nav-list a:hover,.nav-list a:focus{background:rgba(255,255,255,.04)}
+
+.hero{padding:2.25rem 0}
+.hero-grid{display:grid;grid-template-columns:1fr 240px;gap:var(--gap);align-items:start}
+.intro h2{margin-top:0}
+.cta{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04202e;padding:.45rem .8rem;border-radius:8px;text-decoration:none}
+.profile-card{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);padding:1rem;border-radius:var(--radius);text-align:center}
+.profile-card img{border-radius:50%;display:block;margin:0 auto}
+.meta{color:var(--muted);font-size:.9rem}
+
+.about{padding:1.25rem 0}
+.projects{padding:1.25rem 0}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.project-card{background:var(--card);padding:1rem;border-radius:10px}
+.project-card figure{margin:0}
+.project-card img{width:100%;height:auto;border-radius:8px;display:block}
+
+.contact{padding:1.25rem 0}
+.contact-form{display:grid;gap:.5rem;max-width:600px}
+.contact-form label{font-weight:600}
+.contact-form input,.contact-form textarea{padding:.6rem;border-radius:8px;border:1px solid rgba(255,255,255,.06);background:transparent;color:var(--text)}
+.contact-form .form-actions{margin-top:.5rem}
+.contact-form button{background:var(--accent);border:0;padding:.6rem .9rem;border-radius:8px;color:#04202e;font-weight:700}
+
+.site-footer{border-top:1px solid rgba(255,255,255,.03);margin-top:2rem;padding:1rem 0;color:var(--muted)}
+
+/* Responsive adjustments */
+@media (max-width:880px){
+  .hero-grid{grid-template-columns:1fr}
+  .header-inner{flex-direction:column;align-items:flex-start}
+}
+
+/* Print-friendly fallback */
+@media print{
+  body{background:white;color:black}
+  .site-header,.nav-list,.cta{display:none}
+}
